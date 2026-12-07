@@ -1,0 +1,79 @@
+.tl-milestone {
+  color: #d72f37;
+  vertical-align: -2px;
+  opacity: 1;
+}
+.tl-note-empty {
+  opacity: 0;
+}
+.react-flow__node:hover .tl-note-empty,
+.tl-note-empty:focus-visible {
+  opacity: 0.65;
+}
+.tl-note-wire {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.tl-sticky {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #fff7cb;
+  border: 1px solid #d8bd68;
+  box-shadow: 0 5px 18px #564b2333;
+  color: #4d4123;
+  pointer-events: auto;
+  font-size: 13px;
+}
+.tl-sticky-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  background: #f3df96;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.tl-sticky-head strong {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tl-sticky-head button,
+.tl-sticky-edit {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.tl-sticky-body {
+  flex: 1;
+  overflow: auto;
+  padding: 7px 10px;
+  overflow-wrap: anywhere;
+}
+.tl-sticky-body p {
+  margin: 0 0 6px;
+  white-space: pre-wrap;
+}
+.tl-sticky-body a {
+  display: block;
+}
+.tl-sticky-body textarea {
+  box-sizing: border-box;
+  resize: none;
+  width: 100%;
+  height: 100%;
+  min-height: 90px;
+  font: inherit;
+}
+.tl-sticky-edit {
+  align-self: flex-end;
+  padding: 4px 10px;
+}

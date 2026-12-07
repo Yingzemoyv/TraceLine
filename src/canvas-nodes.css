@@ -1,0 +1,76 @@
+/* Connection points sit outside the shape, leaving the resize controls accessible. */
+.tl-canvas .tl-card {
+  border-radius: 0;
+}
+.tl-canvas .tl-card .tl-handle {
+  width: 10px !important;
+  height: 10px !important;
+  box-sizing: border-box;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+.tl-handle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(to right, transparent 5px, #7989ca 5px);
+  transform: translateY(-50%) rotate(var(--stem-angle));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.tl-canvas .tl-card .react-flow__resize-control.handle {
+  width: 9px;
+  height: 9px;
+  z-index: 4;
+}
+.tl-canvas .tl-card .react-flow__resize-control.line.left,
+.tl-canvas .tl-card .react-flow__resize-control.line.right {
+  width: 10px;
+}
+.tl-canvas .tl-card .react-flow__resize-control.line.top,
+.tl-canvas .tl-card .react-flow__resize-control.line.bottom {
+  height: 10px;
+}
+.tl-canvas .tl-group .tl-group-resize {
+  min-width: 0;
+  min-height: 0;
+}
+.tl-canvas .tl-group .tl-group-resize.top,
+.tl-canvas .tl-group .tl-group-resize.bottom {
+  left: 12px;
+  right: 12px;
+  width: auto;
+  height: 12px;
+  cursor: ns-resize;
+}
+.tl-canvas .tl-group .tl-group-resize.top {
+  top: -6px;
+  bottom: auto;
+}
+.tl-canvas .tl-group .tl-group-resize.bottom {
+  top: auto;
+  bottom: -6px;
+}
+.tl-canvas .tl-group-target .tl-group {
+  outline: 3px solid #6b82e9;
+  outline-offset: 3px;
+}
+
+.tl-canvas .tl-group-resize.left {
+  left: -6px;
+}
+.tl-canvas .tl-group-resize.right {
+  right: -6px;
+}
+.tl-group .tl-group-title {
+  position: absolute;
+  bottom: 100%;
+  left: 12px;
+  margin: 0 0 7px;
+  white-space: normal;
+  cursor: grab;
+}

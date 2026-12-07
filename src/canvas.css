@@ -1,0 +1,311 @@
+.tl-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  background: #f8faff;
+  overflow: hidden;
+  color: #26324c;
+}
+.tl-canvas .react-flow__node-card,
+.tl-canvas .react-flow__node-group {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.tl-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  background: var(--fill);
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  box-shadow: 0 5px 18px #23385a18;
+  box-sizing: border-box;
+}
+.react-flow__node.selected .tl-card {
+  outline: 3px solid #7185ed;
+  outline-offset: 3px;
+}
+.tl-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  padding: 12px 15px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.tl-card strong {
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.tl-card-time {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  opacity: 0.62;
+}
+.tl-note {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.55;
+}
+.tl-decision {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.tl-diamond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.tl-diamond polygon {
+  fill: var(--fill);
+  stroke: var(--border);
+  stroke-width: 1.5px;
+  filter: drop-shadow(0 5px 8px #23385a18);
+}
+.tl-decision .tl-card-content {
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 16px 26%;
+}
+.tl-decision .tl-note {
+  right: 25%;
+  bottom: 20%;
+}
+.tl-inline {
+  max-width: 100%;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #7588ee;
+  border-radius: 4px;
+  font: inherit;
+  color: #26324c;
+  padding: 3px;
+  box-sizing: border-box;
+}
+.tl-handle {
+  width: 9px !important;
+  height: 9px !important;
+  background: #fff !important;
+  border: 2px solid #7989ca !important;
+  opacity: 0;
+  z-index: 5;
+}
+.react-flow__node:hover .tl-handle,
+.react-flow__node.selected .tl-handle,
+.react-flow__handle.connecting {
+  opacity: 1;
+}
+.tl-group {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: color-mix(in srgb, var(--fill) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fill) 75%, #9baac4);
+  border-radius: 14px;
+  box-sizing: border-box;
+  color: #677591;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tl-group span {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 11px 15px;
+  background: #ffffffd9;
+  border-radius: 5px;
+  padding: 4px 7px;
+  max-width: calc(100% - 44px);
+  overflow-wrap: anywhere;
+}
+.tl-group small {
+  font-weight: 500;
+  font-size: 10px;
+}
+.react-flow__node.selected .tl-group {
+  outline: 2px solid #7185ed;
+  outline-offset: 2px;
+}
+.tl-group-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+  z-index: 2;
+}
+.tl-group-resize.left {
+  left: 0;
+}
+.tl-group-resize.right {
+  right: 0;
+}
+.tl-ruler {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 66px;
+  background: #ffffffed;
+  border-bottom: 1px solid #e5eaf2;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.tl-ruler:active {
+  cursor: grabbing;
+}
+.tl-ruler-date {
+  position: absolute;
+  top: 8px;
+  color: #45516a;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tl-tick {
+  position: absolute;
+  bottom: 0;
+  height: 18px;
+  border-left: 1px solid #b7c2d4;
+  color: #7d8aa0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.tl-tick span {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+}
+.tl-preview {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: #283756;
+  color: white;
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  box-shadow: 0 4px 18px #26354a33;
+  pointer-events: none;
+}
+.tl-overview .react-flow__node-card {
+  opacity: 0;
+  pointer-events: none;
+}
+.tl-overview-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.tl-overview-layer button {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid;
+  border-radius: 7px;
+  background: #fff;
+  color: #364563;
+  box-shadow: 0 2px 8px #263a5a22;
+  padding: 5px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.tl-zoom-readout {
+  position: absolute;
+  left: 15px;
+  bottom: 15px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #ffffffd9;
+  color: #68758e;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.react-flow__viewport-portal {
+  pointer-events: none;
+}
+.tl-anchor-wires {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  z-index: -1;
+  pointer-events: none;
+}
+button.tl-anchor-pin {
+  position: absolute;
+  z-index: 4;
+  width: 11px;
+  height: 11px;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 2px #fff9;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+}
+button.tl-anchor-pin:active {
+  cursor: grabbing;
+}
+
+.tl-empty-view {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border: 1px solid #dce3f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #52617a;
+  box-shadow: 0 4px 18px #26354a18;
+  font-size: 13px;
+}
+.tl-empty-view button {
+  border: 1px solid #cbd5e7;
+  border-radius: 6px;
+  padding: 5px 9px;
+  background: #f8faff;
+  color: #354f96;
+  cursor: pointer;
+}
